@@ -1,0 +1,23 @@
+name: Render image
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f Dockerfile.render -t circuitdoctor .
+      # Same CPU and memory as Render's free plan.
+      - run: docker run -d --name app --memory 512m --memory-swap 512m --cpus 0.1 -p 10000:10000 circuitdoctor
+      - name: Wait for the app
+        run: timeout 240 bash -c 'until curl -fs -m 5 http://localhost:10000/api/status; do sleep 3; done'
+      - run: bash deploy/smoke-test.sh http://localhost:10000
+      - if: always()
+        run: docker stats --no-stream app; docker logs app

@@ -2,6 +2,8 @@
 **
 !Dockerfile
 !requirements.txt
+!deploy/
+!deploy/start.sh
 !circuitdoctor/
 !circuitdoctor/**
 !frontend/
