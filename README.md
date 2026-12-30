@@ -7,9 +7,6 @@ warnings, trace a route between pins, and ask Gemini questions grounded in the
 connections stored in **FalkorDB**. Upload a corrected file to see which warnings
 cleared and which wires changed.
 
-Built for [Graph Hacks: Context for AI Agents](https://www.wemakedevs.org/hackathons/falkordb),
-**Track 01 — Agents That Act on Connected Data**.
-
 CircuitDoctor checks the wiring described in a file. It is not a circuit simulator,
 and a result with no warnings does not certify that hardware is safe or working.
 
